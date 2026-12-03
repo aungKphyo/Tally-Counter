@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>တရားမှတ် တာလီ (Digital Tally Counter)</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f1ea;
+            font-family: 'Pyidaungsu', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            user-select: none; /* ခလုတ်ခဏခဏနှိပ်ရင် စာသားတွေ Select မဖြစ်အောင် */
+        }
+        .tally-card {
+            background: #ffffff;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 35px 25px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            border: 2px solid #e6dfd3;
+        }
+        .title-text {
+            color: #6b4423;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .count-display {
+            background-color: #2b2d2f;
+            color: #4ade80;
+            font-size: 4rem;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.4);
+        }
+        .round-badge {
+            background-color: #fdf6e7;
+            color: #8c5a2b;
+            border: 1px solid #e6cfa8;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+        .btn-count {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(145deg, #d97706, #b45309);
+            border: 6px solid #fef3c7;
+            color: white;
+            box-shadow: 0 8px 20px rgba(180, 83, 9, 0.35);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .btn-count:active {
+            transform: scale(0.94);
+            box-shadow: 0 3px 10px rgba(180, 83, 9, 0.3);
+        }
+        .btn-reset {
+            margin-top: 25px;
+            border-radius: 12px;
+            padding: 8px 20px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tally-card mx-3">
+        <h4 class="title-text">တရားမှတ် တာလီ</h4>
+        
+        <!-- အရေအတွက်ပြသည့် နေရာ -->
+        <div id="countDisplay" class="count-display">0</div>
+        
+        <!-- ၁၀၈ လုံး (၁ ပတ်) ပြသည့်နေရာ -->
+        <div>
+            <span class="round-badge">
+                ပုတီးပတ်ရေ (၁၀၈ လုံး): <strong id="roundDisplay">0</strong> ပတ်
+            </span>
+        </div>
+
+        <!-- နှိပ်ရန် ခလုတ်အကြီး -->
+        <div class="my-2">
+            <button id="countBtn" class="btn btn-count" onclick="incrementCount()">
+                မှတ်မည်<br>(+1)
+            </button>
+        </div>
+
+        <!-- အစကပြန်စရန် ခလုတ် -->
+        <div>
+            <button class="btn btn-outline-danger btn-reset" onclick="resetCount()">
+                ပြန်စမည် (Restart)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // LocalStorage ထဲမှ အရင်မှတ်ထားသော အရေအတွက်ကို ပြန်ယူခြင်း
+        let count = parseInt(localStorage.getItem('meditationCount')) || 0;
+
+        const countDisplay = document.getElementById('countDisplay');
+        const roundDisplay = document.getElementById('roundDisplay');
+
+        // Screen ပေါ်တွင် ဂဏန်းပြသခြင်း
+        function updateDisplay() {
+            countDisplay.innerText = count;
+            // ၁၀၈ လုံးပြည့်တိုင်း ၁ ပတ်အဖြစ် တွက်ပြခြင်း
+            roundDisplay.innerText = Math.floor(count / 108);
+            // Browser ထဲတွင် သိမ်းဆည်းထားခြင်း
+            localStorage.setItem('meditationCount', count);
+        }
+
+        // ခလုတ်နှိပ်လျှင် ၁ တိုးခြင်း
+        function incrementCount() {
+            count++;
+            updateDisplay();
+
+            // ဖုန်းဖြင့်သုံးပါက တုန်ခါမှု (Vibration) အနည်းငယ်ပေးခြင်း
+            if (navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+        }
+
+        // Restart ချခြင်း (မတော်တဆ နှိပ်မိလျှင် မပျက်စေရန် အတည်ပြုချက်တောင်းထားသည်)
+        function resetCount() {
+            if (count === 0) return;
+            if (confirm("အရေအတွက်ကို 0 မှ အစပြန်စမှာ သေချာပါသလား?")) {
+                count = 0;
+                updateDisplay();
+            }
+        }
+
+        // ကွန်ပျူတာ Keyboard မှ Spacebar နှိပ်၍လည်း မှတ်နိုင်ရန်
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space') {
+                event.preventDefault();
+                incrementCount();
+            }
+        });
+
+        // စဖွင့်ချင်းတွင် သိမ်းထားသော ဂဏန်းကို ပြသပေးခြင်း
+        updateDisplay();
+    </script>
+</body>
+</html>

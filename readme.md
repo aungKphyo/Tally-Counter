@@ -1,5 +1,7 @@
 # တရားမှတ် တာလီ (Digital Meditation Tally Counter)
 
+![Tally Counter Preview](./assets/preview.png)
+
 HTML, CSS, Bootstrap 5 နဲ့ Vanilla JavaScript တို့ကို အသုံးပြုပြီး တည်ဆောက်ထားသော **Database မလို၊ `index.html` တစ်ဖိုင်တည်းဖြင့် အသုံးပြုနိုင်သည့်** တရားမှတ်/ပုတီးစိပ် တာလီ ဝဘ်အပလီကေးရှင်း ဖြစ်ပါသည်။
 
 ## ✨ အဓိက လုပ်ဆောင်ချက်များ (Features)
@@ -22,5 +24,7 @@ HTML, CSS, Bootstrap 5 နဲ့ Vanilla JavaScript တို့ကို အသ
 
 ```text
 Tally-Counter/
+├── assets/
+│   └── preview.png
 ├── index.html
 └── README.md
